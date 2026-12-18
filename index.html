@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KitapQor — Кітап дүкені және онлайн оқу залы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="side-rail side-left" aria-label="Сол жақ нақыл сөздер">
+    <div class="side-card">
+      <div class="quote-block">
+        <span class="quote-lang">ҚАЗАҚША</span>
+        <p>«Кітап — білім бұлағы, білім — өмір шырағы.»</p>
+      </div>
+      <div class="quote-block">
+        <span class="quote-lang">РУССКИЙ</span>
+        <p>«Книга — лучший друг, без неё как без рук.»</p>
+      </div>
+      <div class="quote-block">
+        <span class="quote-lang">ENGLISH</span>
+        <p>“A reader lives a thousand lives before he dies.”</p>
+      </div>
+    </div>
+  </aside>
+
+  <aside class="side-rail side-right" aria-label="Оң жақ нақыл сөздер">
+    <div class="side-card">
+      <div class="quote-block">
+        <span class="quote-lang">ҚАЗАҚША</span>
+        <p>«Артық ғылым кітапта, ерінбей оқып көруге.»</p>
+      </div>
+      <div class="quote-block">
+        <span class="quote-lang">РУССКИЙ</span>
+        <p>«Чтение — вот лучшее учение.»</p>
+      </div>
+      <div class="quote-block">
+        <span class="quote-lang">ENGLISH</span>
+        <p>“Today a reader, tomorrow a leader.”</p>
+      </div>
+    </div>
+  </aside>
+
+  <header class="topbar">
+    <div class="wrap topbar-row">
+      <a href="#home" class="brand" data-route="home">KitapQor</a>
+
+      <nav class="nav" aria-label="Негізгі навигация">
+        <button type="button" class="nav-btn active" data-route="home">Басты</button>
+        <button type="button" class="nav-btn" data-route="catalog">Каталог (105)</button>
+        <button type="button" class="nav-btn" data-route="reader">Онлайн оқу</button>
+        <button type="button" class="nav-btn" data-route="wishlist">
+          Таңдаулылар (<span id="wishlistCountBadge">0</span>)
+        </button>
+        <button type="button" class="nav-btn" data-route="profile">Профиль</button>
+        <button type="button" class="nav-btn" data-route="info">Жеткізу</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" id="themeToggleBtn" class="theme-btn" aria-label="Тақырыпты ауыстыру">
+          Қараңғы режим
+        </button>
+        <button type="button" id="authOpenBtn" class="theme-btn">Кіру</button>
+        <div id="authUserBadge" class="user-chip hidden">
+          <button type="button" id="profileJumpBtn" class="chip-name-btn"></button>
+          <button type="button" id="authLogoutBtn" class="mini-logout-btn">Шығу</button>
+        </div>
+        <button type="button" class="cart-btn" data-route="cart">
+          Себет (<span id="cartCountBadge">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap page">
+    <div id="loadingState" class="notice hidden" aria-live="polite">Кітап тізімі жаңартылуда…</div>
+
+    <section id="view-home" class="view active">
+      <section id="heroBanner" class="intro hero-books-bg">
+        <div class="intro-overlay"></div>
+        <div class="intro-text">
+          <span class="hero-kicker">105 нақты кітап · Сатып алу және 3 тілде онлайн оқу</span>
+          <h1>Қазақша және әлемдік кітаптар</h1>
+          <p>
+            Әлемдік классика, қазақ әдебиеті, фантастика, психология, тарих және ғылым.
+            Кітапты себетке салып тапсырыс беріңіз немесе «Онлайн оқу» бөлімінде 3 тілде оқыңыз.
+          </p>
+          <div class="actions">
+            <button type="button" class="btn btn-dark" data-route="catalog">Каталогты ашу</button>
+            <button type="button" class="btn btn-light" data-route="reader">Онлайн оқу залы</button>
+            <button type="button" id="continueReadingBtn" class="btn btn-light hidden" data-route="reader">
+              Оқуды жалғастыру
+            </button>
+            <button type="button" id="homeLastOrderBtn" class="text-link hidden" data-route="confirmation"></button>
+          </div>
+        </div>
+
+        <aside class="intro-note">
+          <p class="note-label">Дүкен жағдайы</p>
+          <ul id="homeStoreSummary">
+            <li>Каталогтағы кітап саны: 105</li>
+            <li>Қоймадағы қалдық есептеледі</li>
+            <li>Онлайн оқу: KK / RU / EN</li>
+          </ul>
+        </aside>
+      </section>
+
+      <section class="daily-book-section" aria-label="Күн кітабы">
+        <div class="row-head">
+          <h2>Күн кітабы</h2>
+          <span id="dailyBookDateLabel" class="meta-text"></span>
+        </div>
+        <div id="dailyBookCard" class="daily-book-card"></div>
+      </section>
+
+      <div class="row-head">
+        <h2>Таңдаулы кітаптар</h2>
+        <button type="button" class="text-link" data-route="catalog">Барлық 105 кітап →</button>
+      </div>
+      <div id="featuredGrid" class="grid"></div>
+    </section>
+
+    <section id="view-catalog" class="view">
+      <div class="row-head">
+        <h1>Каталог</h1>
+        <span id="catalogCountLabel" class="meta-text"></span>
+      </div>
+
+      <div class="filter-panel">
+        <div class="input-group">
+          <label for="searchInput">Атауы немесе авторы</label>
+          <input type="search" id="searchInput" placeholder="Абай, Оруэлл, Dune, Психология..." />
+        </div>
+
+        <div class="input-group">
+          <label for="genreSelect">Жанр</label>
+          <select id="genreSelect">
+            <option value="all">Барлығы</option>
+            <option value="Классика">Классика</option>
+            <option value="Фантастика">Фантастика</option>
+            <option value="Психология">Психология</option>
+            <option value="Тарих">Тарих</option>
+            <option value="Ғылым">Ғылым</option>
+            <option value="Комикс">Комикс</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="langSelect">Тіл</label>
+          <select id="langSelect">
+            <option value="all">Барлығы</option>
+            <option value="Қазақша">Қазақша</option>
+            <option value="Орысша">Орысша</option>
+            <option value="Ағылшынша">Ағылшынша</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="sortSelect">Сұрыптау</label>
+          <select id="sortSelect">
+            <option value="default">Әдепкі</option>
+            <option value="price-asc">Баға: арзан → қымбат</option>
+            <option value="price-desc">Баға: қымбат → арзан</option>
+          </select>
+        </div>
+
+        <button type="button" id="resetFiltersBtn" class="btn btn-light">Тазарту</button>
+      </div>
+
+      <div id="kqExtendedFilters" class="kq-ext-filters">
+        <input id="kqMinPrice" type="number" min="0" step="100" placeholder="Мин ₸" />
+        <input id="kqMaxPrice" type="number" min="0" step="100" placeholder="Макс ₸" />
+        <label class="kq-check-pill">
+          <input id="kqInStockOnly" type="checkbox" />
+          <span>Тек қоймада бар</span>
+        </label>
+        <button type="button" id="kqApplyFiltersBtn" class="btn btn-dark">Қолдану</button>
+      </div>
+
+      <div id="catalogEmptyState" class="empty-box hidden">
+        <p>Бұл сүзгі бойынша кітап табылмады.</p>
+        <button type="button" id="emptyResetBtn" class="btn btn-dark">Сүзгіні тазарту</button>
+      </div>
+
+      <div id="catalogGrid" class="grid"></div>
+    </section>
+
+    <section id="view-wishlist" class="view">
+      <div class="row-head">
+        <h1>Таңдаулылар</h1>
+        <span id="wishlistSummaryLabel" class="meta-text">0 кітап</span>
+      </div>
+
+      <div id="wishlistEmptyState" class="empty-box hidden">
+        <p>Таңдаулылар тізімі әзірге бос. Ұнаған кітапқа «♡» басып сақтаңыз.</p>
+        <button type="button" class="btn btn-dark" data-route="catalog">Каталогқа өту</button>
+      </div>
+
+      <div id="wishlistGrid" class="grid"></div>
+    </section>
+
+    <!-- Жеке кабинет / Профиль бөлімі -->
+    <section id="view-profile" class="view">
+      <div class="row-head">
+        <h1>Жеке кабинет</h1>
+        <span id="profileStatusLabel" class="meta-text"></span>
+      </div>
+
+      <div id="profileGuestBox" class="box empty-box hidden">
+        <h2>Аккаунтқа кіріңіз</h2>
+        <p>Таңдаулы кітаптарды, тақырып баптауларын және жеке профиль деректерін басқару үшін жүйеге кіріңіз.</p>
+        <button type="button" id="profileOpenAuthBtn" class="btn btn-dark">Кіру / Тіркелу</button>
+      </div>
+
+      <div id="profileContentBox" class="profile-layout hidden">
+        <div class="profile-top-grid">
+          <div class="box">
+            <h2>Оқырман деректері</h2>
+            <div class="profile-meta-list" id="profileUserDetails"></div>
+          </div>
+
+          <div class="box">
+            <h2>Өзіңізге ыңғайлы тема таңдаңыз</h2>
+            <p class="meta-text">Таңдалған тема сайтқа бірден қолданылады және сақталады.</p>
+            <div class="theme-picker-grid" id="themePickerGrid">
+              <button type="button" class="theme-option" data-theme-choice="light">
+                <span class="theme-swatch swatch-light"></span>
+                <span><strong>Күндізгі жарық</strong><small>Ақшыл қағаз</small></span>
+              </button>
+              <button type="button" class="theme-option" data-theme-choice="dark">
+                <span class="theme-swatch swatch-dark"></span>
+                <span><strong>Түнгі қараңғы</strong><small>Көзге жұмсақ</small></span>
+              </button>
+              <button type="button" class="theme-option" data-theme-choice="sepia">
+                <span class="theme-swatch swatch-sepia"></span>
+                <span><strong>Жылы пергамент</strong><small>Классикалық кітап</small></span>
+              </button>
+              <button type="button" class="theme-option" data-theme-choice="emerald">
+                <span class="theme-swatch swatch-emerald"></span>
+                <span><strong>Орман / Изумруд</strong><small>Табиғи жасыл</small></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="box profile-section">
+          <div class="row-head">
+            <h2>Менің таңдаулы кітаптарым (<span id="profileWishCount">0</span>)</h2>
+            <button type="button" class="text-link" data-route="catalog">Каталогтан қосу →</button>
+          </div>
+          <div id="profileWishlistEmpty" class="meta-text hidden">Таңдаулыларда әзірге кітап жоқ.</div>
+          <div id="profileWishlistGrid" class="grid"></div>
+        </div>
+      </div>
+
+      <section id="kqOrdersHistoryPanel" class="kq-panel-card">
+        <div class="kq-panel-head">
+          <h3>Тапсырыс тарихы</h3>
+          <div class="kq-inline-actions">
+            <a href="/admin" class="kq-admin-link">Админ-панель</a>
+            <button type="button" id="kqPrintOrdersBtn" class="btn btn-light">Басып шығару</button>
+          </div>
+        </div>
+        <div id="kqOrdersHistoryList" class="kq-orders-list"></div>
+      </section>
+    </section>
+
+    <section id="view-reader" class="view">
+      <div class="row-head">
+        <h1>Онлайн кітап оқу залы</h1>
+        <span id="readerProgressBadge" class="meta-text">Қазақша · Русский · English</span>
+      </div>
+
+      <div class="progress-panel box">
+        <div class="progress-top">
+          <strong id="readerProgressTitle">Оқу прогресі</strong>
+          <span id="readerProgressPercent" class="meta-text">0%</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="readerProgressBar" class="progress-fill" style="width: 0%;"></div>
+        </div>
+        <div id="readerProgressMeta" class="meta-text"></div>
+      </div>
+
+      <div class="reader-toolbar">
+        <div class="input-group">
+          <label for="readerBookSelect">Кітапты таңдаңыз</label>
+          <select id="readerBookSelect"></select>
+        </div>
+
+        <div class="input-group">
+          <label for="readerChapterSelect">Тарау</label>
+          <select id="readerChapterSelect"></select>
+        </div>
+
+        <div class="input-group">
+          <label>Оқу тілі</label>
+          <div class="lang-switch" role="group" aria-label="Оқу тілін таңдау">
+            <button type="button" class="lang-pill active" data-read-lang="kk">Қазақша</button>
+            <button type="button" class="lang-pill" data-read-lang="ru">Русский</button>
+            <button type="button" class="lang-pill" data-read-lang="en">English</button>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Қаріп</label>
+          <div class="actions">
+            <button type="button" id="fontSmallerBtn" class="btn btn-light">A−</button>
+            <button type="button" id="fontLargerBtn" class="btn btn-light">A+</button>
+          </div>
+        </div>
+      </div>
+
+      <article id="readerPaper" class="reader-paper"></article>
+
+      <div class="reader-footer-nav">
+        <button type="button" id="prevChapterBtn" class="btn btn-light">← Алдыңғы тарау</button>
+        <span id="readerPageLabel" class="meta-text">Тарау 1 / 1</span>
+        <button type="button" id="nextChapterBtn" class="btn btn-dark">Келесі тарау →</button>
+      </div>
+
+      <section id="kqBookmarksPanel" class="kq-panel-card">
+        <div class="kq-panel-head">
+          <h3>Сақталған бетбелгілер мен дәйексөздер</h3>
+          <button type="button" id="kqSaveCurrentQuoteBtn" class="btn btn-dark">+ Осы үзіндіні сақтау</button>
+        </div>
+        <div id="kqBookmarksList" class="kq-bookmarks-list"></div>
+      </section>
+    </section>
+
+    <section id="view-product" class="view">
+      <button type="button" class="text-link back-link" data-route="catalog">← Каталогқа қайту</button>
+      <div id="productDetailContainer" class="detail-box"></div>
+    </section>
+
+    <section id="view-cart" class="view">
+      <div class="row-head">
+        <h1>Себет</h1>
+        <button type="button" class="text-link" data-route="catalog">+ Кітап қосу</button>
+      </div>
+
+      <div id="cartEmptyState" class="empty-box hidden">
+        <p>Себет бос. Каталогтан кітап таңдаңыз.</p>
+        <div class="actions center-actions">
+          <button type="button" class="btn btn-dark" data-route="catalog">Каталогқа өту</button>
+          <button type="button" id="openLastOrderBtn" class="btn btn-light hidden" data-route="confirmation">
+            Соңғы чекті көру
+          </button>
+        </div>
+      </div>
+
+      <div id="cartContent" class="two-col hidden">
+        <div>
+          <div id="cartLimitNotice" class="warn-banner hidden" role="status"></div>
+          <div id="cartItemsList" class="cart-list"></div>
+        </div>
+
+        <aside class="box">
+          <h2>Есеп</h2>
+          <div class="input-group cart-delivery-select">
+            <label for="cartDeliverySelect">Жеткізу түрі</label>
+            <select id="cartDeliverySelect">
+              <option value="courier">Курьер (1 000 ₸)</option>
+              <option value="pickup">Өзі алып кету (Тегін)</option>
+              <option value="post">Пошта / Пункт (1 200 ₸)</option>
+            </select>
+          </div>
+          <div class="line">
+            <span>Кітап саны</span>
+            <strong id="summaryCount">0</strong>
+          </div>
+          <div class="line">
+            <span>Кітаптар құны</span>
+            <strong id="summarySubtotal">0 ₸</strong>
+          </div>
+          <div class="line">
+            <span>Жеткізу</span>
+            <strong id="summaryDelivery">1 000 ₸</strong>
+          </div>
+          <div class="line total">
+            <span>Барлығы</span>
+            <strong id="summaryTotal">0 ₸</strong>
+          </div>
+          <button type="button" class="btn btn-dark full" data-route="checkout">
+            Рәсімдеуге өту
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="view-checkout" class="view">
+      <button type="button" class="text-link back-link" data-route="cart">← Себетке қайту</button>
+      <div class="two-col">
+        <form id="checkoutForm" class="box" novalidate>
+          <h1>Тапсырыс деректері</h1>
+
+          <div id="formGlobalAlert" class="err-banner hidden" role="alert">
+            Кейбір өрістер дұрыс толтырылмаған. Төмендегі ескертуді тексеріңіз.
+          </div>
+
+          <div class="input-group">
+            <label for="customerName">Аты-жөні *</label>
+            <input type="text" id="customerName" name="customerName" placeholder="Мереке Ильяс" autocomplete="name" />
+            <small class="err-msg" id="nameError"></small>
+          </div>
+
+          <div class="input-group">
+            <label for="customerPhone">Телефон *</label>
+            <input type="tel" id="customerPhone" name="customerPhone" placeholder="+7 777 000 00 00" autocomplete="tel" />
+            <small class="err-msg" id="phoneError"></small>
+          </div>
+
+          <div class="input-group">
+            <label for="customerCity">Қала және мекенжай *</label>
+            <input type="text" id="customerCity" name="customerCity" placeholder="Алматы, Абай даңғылы, 42" autocomplete="street-address" />
+            <small class="err-msg" id="cityError"></small>
+          </div>
+
+          <div class="input-group">
+            <label for="deliveryMethod">Жеткізу әдісі</label>
+            <select id="deliveryMethod" name="deliveryMethod">
+              <option value="courier">Курьер (1 000 ₸)</option>
+              <option value="pickup">Өзі алып кету (Тегін)</option>
+              <option value="post">Пошта / Пункт (1 200 ₸)</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label class="check">
+              <input type="checkbox" id="agreeTerms" name="agreeTerms" />
+              <span>Тапсырыс шарттарымен келісемін *</span>
+            </label>
+            <small class="err-msg" id="termsError"></small>
+          </div>
+
+          <button type="submit" class="btn btn-dark full">Тапсырысты растау</button>
+        </form>
+
+        <aside class="box">
+          <h2>Таңдалған кітаптар</h2>
+          <div id="checkoutItemsPreview" class="preview-list"></div>
+          <div class="line">
+            <span>Жеткізу</span>
+            <strong id="checkoutDeliveryAmount">1 000 ₸</strong>
+          </div>
+          <div class="line total">
+            <span>Төлем сомасы</span>
+            <strong id="checkoutTotalAmount">0 ₸</strong>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="view-confirmation" class="view">
+      <div class="box center-box">
+        <p class="ok-tag">Тапсырыс қабылданды</p>
+        <h1>Рахмет, тапсырысыңыз тіркелді</h1>
+        <p id="confirmationSummaryText"></p>
+        <div id="orderReceiptBox" class="receipt"></div>
+        <p id="copyReceiptStatus" class="copy-note hidden" role="status"></p>
+        <div class="actions center-actions">
+          <button type="button" class="btn btn-dark" data-route="catalog">Жаңа сатып алу</button>
+          <button type="button" id="copyReceiptBtn" class="btn btn-light">Чекті көшіру</button>
+          <button type="button" class="btn btn-light" data-route="home">Басты бетке</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-info" class="view">
+      <h1>Жеткізу және қайтару</h1>
+      <div class="info-list">
+        <div class="box">
+          <h2>Жеткізу</h2>
+          <p>Курьер арқылы 1–3 жұмыс күнінде жеткізіледі. Дүкеннен алып кету тегін.</p>
+        </div>
+        <div class="box">
+          <h2>Қоймадағы қалдық</h2>
+          <p>Қоймада 2 немесе одан аз дана қалған кітаптар карточкада алдын ала белгіленеді.</p>
+        </div>
+        <div class="box">
+          <h2>Қайтару</h2>
+          <p>Кітаптың мұқабасы мен беттері бүлінбеген жағдайда 14 күн ішінде қайтаруға болады.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Авторизация модалы: Сол жақта нақыл сөздер, оң жақта қатаң тексерісті форма -->
+  <div id="authModal" class="auth-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div id="authSplitCard" class="auth-split-card">
+      <aside class="auth-quotes-pane">
+        <div class="auth-quotes-header">
+          <span class="auth-quotes-badge">KitapQor · Рухани әлем</span>
+          <p class="auth-quotes-sub">Оқырманға арналған нақыл сөздер</p>
+        </div>
+
+        <div class="auth-quote-list">
+          <blockquote class="auth-quote-item q-anim-1">
+            <p>«Кітап — өмір тәжірибесінің ең сабырлы әрі адал ұстазы.»</p>
+            <footer>— Абай Құнанбайұлы</footer>
+          </blockquote>
+
+          <blockquote class="auth-quote-item q-anim-2">
+            <p>«Жақсы кітап оқу — жақсы адаммен сұхбаттасқанмен бірдей.»</p>
+            <footer>— Шығыс даналығы</footer>
+          </blockquote>
+
+          <blockquote class="auth-quote-item q-anim-3">
+            <p>“A room without books is like a body without a soul.”</p>
+            <footer>— Marcus Tullius Cicero</footer>
+          </blockquote>
+        </div>
+      </aside>
+
+      <div class="auth-form-pane">
+        <div class="auth-top-bar">
+          <h2 id="authModalTitle">Авторизация</h2>
+          <button type="button" id="closeAuthBtn" class="auth-close-btn" aria-label="Жабу">✕</button>
+        </div>
+
+        <div class="auth-tabs" role="tablist">
+          <button type="button" id="tabLoginBtn" class="auth-tab active" data-auth-tab="login">Кіру</button>
+          <button type="button" id="tabRegisterBtn" class="auth-tab" data-auth-tab="register">Тіркелу</button>
+        </div>
+
+        <div id="authErrorBox" class="err-banner hidden" role="alert"></div>
+
+        <form id="loginForm" class="auth-form" novalidate>
+          <div class="input-group">
+            <label for="loginContact">Email немесе телефон</label>
+            <input type="text" id="loginContact" placeholder="mereke@example.kz немесе +77771234567" required />
+            <small class="err-msg" id="loginContactErr"></small>
+          </div>
+
+          <div class="input-group">
+            <label for="loginPassword">Құпиясөз</label>
+            <input type="password" id="loginPassword" placeholder="Кемінде 8 таңба, Аа, 1" required />
+            <small class="err-msg" id="loginPasswordErr"></small>
+          </div>
+
+          <button type="submit" class="btn btn-dark full">Жүйеге кіру</button>
+        </form>
+
+        <form id="registerForm" class="auth-form hidden" novalidate>
+          <div class="input-group">
+            <label for="regName">Аты-жөніңіз (толық)</label>
+            <input type="text" id="regName" placeholder="Мереке Ильяс" required />
+            <small class="err-msg" id="regNameErr"></small>
+          </div>
+
+          <div class="input-group">
+            <label for="regContact">Email немесе телефон</label>
+            <input type="text" id="regContact" placeholder="mereke@example.kz немесе +77771234567" required />
+            <small class="err-msg" id="regContactErr"></small>
+          </div>
+
+          <div class="input-group">
+            <label for="regPassword">Құпиясөз (8+ таңба, бас/кіші әріп, сан)</label>
+            <input type="password" id="regPassword" placeholder="Мысалы: Kitap2026" required />
+            <small class="err-msg" id="regPasswordErr"></small>
+          </div>
+
+          <div class="input-group">
+            <label for="regPasswordConfirm">Құпиясөзді растау</label>
+            <input type="password" id="regPasswordConfirm" placeholder="Құпиясөзді қайталаңыз" required />
+            <small class="err-msg" id="regPasswordConfirmErr"></small>
+          </div>
+
+          <button type="submit" class="btn btn-dark full">Аккаунт ашу</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- KitapQor көмекші -->
+  <section id="geminiChatWidget" class="ai-dock size-normal" aria-label="KitapQor көмекші">
+    <div class="ai-header">
+      <div class="ai-title-wrap">
+        <span class="ai-badge">KQ</span>
+        <div>
+          <strong class="ai-title">KitapQor көмекші</strong>
+          <small class="ai-sub">105 кітап бойынша көмекші</small>
+        </div>
+      </div>
+      <div class="ai-controls">
+        <button type="button" id="aiToggleKeyBtn" class="ai-ctrl-btn" title="API кілті">API</button>
+        <button type="button" id="aiShrinkBtn" class="ai-ctrl-btn" title="Кішірейту">A−</button>
+        <button type="button" id="aiGrowBtn" class="ai-ctrl-btn" title="Үлкейту">A+</button>
+        <button type="button" id="aiExpandBtn" class="ai-ctrl-btn" title="Кеңейту / Қалыпты">⤢</button>
+      </div>
+    </div>
+
+    <div id="aiKeyBox" class="ai-key-box hidden">
+      <input type="password" id="aiApiKeyInput" placeholder="Gemini API кілті (міндетті емес)" />
+      <button type="button" id="aiSaveKeyBtn" class="btn btn-dark ai-mini-btn">Сақтау</button>
+    </div>
+
+    <div id="aiMessages" class="ai-messages" aria-live="polite"></div>
+
+    <form id="aiForm" class="ai-input-row">
+      <input type="text" id="aiPromptInput" placeholder="Кітап, автор, баға немесе мазмұн сұраңыз..." autocomplete="off" />
+      <button type="submit" class="btn btn-dark ai-send-btn">Жіберу</button>
+    </form>
+  </section>
+
+  <div id="confirmModal" class="modal-bg hidden" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-box">
+      <h2 id="confirmModalTitle">Себеттен өшіру</h2>
+      <p id="confirmModalText">Бұл кітапты себеттен өшіреміз бе?</p>
+      <div class="modal-btns">
+        <button type="button" id="cancelModalBtn" class="btn btn-light">Қалдыру</button>
+        <button type="button" id="acceptModalBtn" class="btn btn-warn">Өшіру</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <span>KitapQor кітап дүкені · 105 нақты кітап</span>
+      <span class="meta-text">Онлайн кітап сөресі және оқу залы</span>
+    </div>
+  </footer>
+
+  <script src="books-text.js"></script>
+  <script src="app.js"></script>
+  <script src="/src/kq-features.js"></script>
+</body>
+</html>
