@@ -1,0 +1,14 @@
+# Құпия деректер және орта айнымалылары
+.env
+.env.*
+!.env.example
+
+# Тәуелділіктер мен кэш
+node_modules/
+npm-debug.log*
+
+# Жүйелік және редактор файлдары
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

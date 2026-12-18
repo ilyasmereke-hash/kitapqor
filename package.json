@@ -1,0 +1,23 @@
+{
+  "name": "kitapqor",
+  "version": "1.0.0",
+  "description": "KitapQor кітап дүкені және онлайн оқу платформасы",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "books",
+    "reader",
+    "gemini"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.1"
+  }
+}
